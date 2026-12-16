@@ -12,3 +12,6 @@ A clean, single-page weather web app that gives you a quick answer to one questi
 ## Built With
 - HTML, CSS ([Tailwind CSS](https://tailwindcss.com/)), and vanilla JavaScript
 - [Open-Meteo API](https://open-meteo.com/) (Weather & Geocoding)
+
+## Live Demo
+Check it out here: `https:/lanz774-byte.github.io/will-it-rain/`
