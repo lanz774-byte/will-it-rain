@@ -7,35 +7,49 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Source Serif 4"', 'Georgia', 'serif'],
+          serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+          display: ['"Playfair Display"', 'Georgia', 'serif']
+        }
+      }
+    }
+  };
+</script>
 <style type="text/tailwindcss">
   @layer components {
-    .glass { @apply rounded-3xl bg-white/15 backdrop-blur-xl border border-white/25 shadow-xl; }
-    .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 backdrop-blur-md border border-white/20 text-sm font-medium transition-all shadow-sm; }
-    .tile { @apply rounded-2xl bg-black/15 border border-white/10; }
-    .chip { @apply px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition-all active:scale-95; }
-    .seg { @apply px-3 py-1.5 rounded-xl text-sm font-semibold text-white/80 hover:text-white transition-all; }
-    .seg[aria-pressed=true] { @apply bg-white text-slate-900 shadow; }
-    .tab { @apply flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold text-white/80 hover:text-white transition-all; }
-    .tab[aria-selected=true] { @apply bg-white text-slate-900 shadow; }
-    .tab[aria-selected=true] .badge { @apply bg-slate-900/10; }
-    .fav[aria-pressed=true] { @apply bg-amber-300 hover:bg-amber-200 text-slate-900 border-transparent; }
+    .panel { @apply rounded-none bg-slate-950/35 backdrop-blur-md border border-white/20; }
+    .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-slate-950/35 hover:bg-white/15 active:scale-[0.98] backdrop-blur-md border border-white/25 text-sm font-medium transition-[transform,background-color,border-color] duration-150; }
+    .tile { @apply rounded-none bg-slate-950/30 border border-white/15; }
+    .chip { @apply px-3 py-1.5 rounded-none bg-slate-950/30 hover:bg-white/15 active:scale-[0.98] border border-white/20 text-xs sm:text-sm font-medium transition-[transform,background-color,border-color] duration-150; }
+    .seg { @apply px-3 py-1.5 rounded-none text-sm font-semibold text-white/80 hover:text-white transition-[background-color,color] duration-150; }
+    .seg[aria-pressed=true] { @apply bg-white text-slate-950; }
+    .tab { @apply flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2 rounded-none text-sm font-semibold text-white/80 hover:text-white transition-[background-color,color] duration-150; }
+    .tab[aria-selected=true] { @apply bg-white text-slate-950; }
+    .tab[aria-selected=true] .badge { @apply bg-slate-950/15 text-slate-950; }
+    .fav[aria-pressed=true] { @apply bg-amber-300 hover:bg-amber-200 text-slate-950 border-amber-200; }
     .fav[aria-pressed=true] .star { fill: currentColor; }
   }
-  .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  :root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+  .ic { fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: square; stroke-linejoin: miter; flex-shrink: 0; }
   :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .fav-card { transition: opacity .18s, transform .18s, background-color .2s; }
-  .fav-card.leaving { opacity: 0; transform: scale(.9); }
-  .pop .star { animation: pop .45s ease-out; }
-  .bump { animation: pop .35s ease-out; }
-  @keyframes pop { 40% { transform: scale(1.4) rotate(-12deg); } }
-  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+  .fav-card { transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), background-color 150ms ease; }
+  .fav-card.leaving { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  .pop .star { animation: pop 240ms var(--ease-out); }
+  .bump { animation: pop 220ms var(--ease-out); }
+  @keyframes pop { 45% { transform: scale(1.25); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
 </style>
 </head>
-<body class="min-h-screen font-sans text-white antialiased selection:bg-white/30 bg-slate-800">
+<body class="min-h-screen font-serif tabular-nums text-white antialiased selection:bg-white/30 bg-slate-900">
 
-<!-- SVG sprite (static, trusted) -->
 <svg class="absolute w-0 h-0" aria-hidden="true"><defs>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></symbol>
@@ -45,53 +59,49 @@
   <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
 </defs></svg>
 
-<!-- Dynamic weather background: three gradient layers cross-fade via opacity -->
 <div class="fixed inset-0 -z-10" aria-hidden="true">
-  <div data-theme="clear" class="absolute inset-0 bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 transition-opacity duration-1000"></div>
-  <div data-theme="mixed" class="absolute inset-0 bg-gradient-to-br from-slate-600 via-sky-700 to-blue-800 transition-opacity duration-1000 opacity-0"></div>
-  <div data-theme="storm" class="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-700 to-indigo-900 transition-opacity duration-1000 opacity-0"></div>
+  <div data-theme="clear" class="absolute inset-0 bg-gradient-to-br from-sky-900 via-blue-950 to-slate-950 transition-opacity duration-500"></div>
+  <div data-theme="mixed" class="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-sky-950 transition-opacity duration-500 opacity-0"></div>
+  <div data-theme="storm" class="absolute inset-0 bg-gradient-to-br from-slate-900 via-zinc-900 to-slate-950 transition-opacity duration-500 opacity-0"></div>
 </div>
 
 <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
-  <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
-    <div class="flex items-center gap-3">
-      <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg">
+  <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 mb-6 border-b border-white/20">
+    <div class="flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-none bg-slate-950/40 border border-white/25 flex items-center justify-center">
         <svg class="ic w-6 h-6"><use href="#i-umbrella"/></svg>
       </div>
       <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Will It Rain?</h1>
-        <p class="text-xs sm:text-sm text-white/75 font-medium">Instant rain probability &amp; 7-day outlook</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Will It Rain?</h1>
+        <p class="text-xs sm:text-sm text-white/75">Instant rain probability &amp; 7-day outlook</p>
       </div>
     </div>
     <div class="flex items-center gap-2.5 self-start sm:self-auto">
       <button id="locate-btn" type="button" class="btn"><svg class="ic w-4 h-4"><use href="#i-pin"/></svg><span>Use My Location</span></button>
-      <div class="flex items-center p-1 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 shadow-sm" role="group" aria-label="Temperature unit">
+      <div class="flex items-center p-1 rounded-none bg-slate-950/35 border border-white/25" role="group" aria-label="Temperature unit">
         <button type="button" class="seg" data-unit="C" aria-pressed="true">°C</button>
         <button type="button" class="seg" data-unit="F" aria-pressed="false">°F</button>
       </div>
     </div>
   </header>
 
-  <!-- Tabs -->
-  <nav id="tabs" class="flex w-full sm:w-fit p-1 gap-1 mb-6 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 shadow-sm" role="tablist" aria-label="Sections">
+  <nav id="tabs" class="flex w-full sm:w-fit p-1 gap-1 mb-6 rounded-none bg-slate-950/35 border border-white/25" role="tablist" aria-label="Sections">
     <button id="tab-weather" type="button" role="tab" class="tab" data-tab="weather" aria-controls="panel-weather" aria-selected="true">Weather</button>
     <button id="tab-favs" type="button" role="tab" class="tab" data-tab="favs" aria-controls="panel-favs" aria-selected="false" tabindex="-1">
       <svg class="ic w-4 h-4"><use href="#i-star"/></svg>Favorites
-      <span id="fav-count" class="badge hidden min-w-[1.25rem] h-5 px-1.5 rounded-full bg-black/25 text-[11px] font-bold items-center justify-center inline-flex">0</span>
+      <span id="fav-count" class="badge hidden min-w-[1.25rem] h-5 px-1.5 rounded-none bg-white/15 text-[11px] font-bold items-center justify-center inline-flex">0</span>
     </button>
   </nav>
 
-  <!-- Global error banner -->
-  <div id="error-banner" role="alert" class="hidden mb-6 p-4 rounded-2xl bg-rose-500/25 backdrop-blur-md border border-rose-300/40 flex items-start gap-3 shadow-lg">
+  <div id="error-banner" role="alert" class="hidden mb-6 p-4 rounded-none bg-rose-950/80 border border-rose-400/50 flex items-start gap-3">
     <svg class="ic w-5 h-5 text-rose-200 mt-0.5"><use href="#i-alert"/></svg>
     <div id="error-text" class="flex-1 text-sm text-rose-50">Something went wrong.</div>
-    <button id="close-error" type="button" class="text-rose-200 hover:text-white p-0.5 rounded" aria-label="Dismiss error"><svg class="ic w-4 h-4"><use href="#i-x"/></svg></button>
+    <button id="close-error" type="button" class="text-rose-200 hover:text-white p-0.5 rounded-none" aria-label="Dismiss error"><svg class="ic w-4 h-4"><use href="#i-x"/></svg></button>
   </div>
   <p id="live" class="sr-only" aria-live="polite"></p>
 
   <main>
-    <!-- ============ WEATHER PANEL ============ -->
     <div id="panel-weather" role="tabpanel" aria-labelledby="tab-weather">
       <section class="mb-6">
         <div id="search-wrap" class="relative">
@@ -99,102 +109,95 @@
             <svg class="ic w-5 h-5 text-white/70 absolute left-4 pointer-events-none"><use href="#i-search"/></svg>
             <input id="search-input" type="text" autocomplete="off" aria-label="Search for a city or place" aria-controls="search-results" aria-expanded="false"
               placeholder="Search any city or place (e.g., Manila, Tokyo, London)..."
-              class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white/15 hover:bg-white/20 focus:bg-white/25 backdrop-blur-md border border-white/25 text-white placeholder-white/65 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-white/50 transition-all shadow-lg">
-            <button id="clear-search" type="button" class="hidden absolute right-3.5 p-1 rounded-full hover:bg-white/20 text-white/75 hover:text-white transition" aria-label="Clear search"><svg class="ic w-4 h-4"><use href="#i-x"/></svg></button>
+              class="w-full pl-12 pr-10 py-3.5 rounded-none bg-slate-950/40 hover:bg-slate-950/55 focus:bg-slate-950/65 backdrop-blur-md border border-white/25 text-white placeholder-white/60 text-sm sm:text-base focus:outline-none focus:border-white transition-[background-color,border-color] duration-150">
+            <button id="clear-search" type="button" class="hidden absolute right-3.5 p-1 rounded-none hover:bg-white/15 text-white/75 hover:text-white transition-colors duration-150" aria-label="Clear search"><svg class="ic w-4 h-4"><use href="#i-x"/></svg></button>
           </div>
-          <div id="search-dropdown" class="hidden absolute z-30 left-0 right-0 mt-2 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden">
+          <div id="search-dropdown" class="hidden absolute z-30 left-0 right-0 mt-1 rounded-none bg-slate-950/95 backdrop-blur-xl border border-white/25 overflow-hidden">
             <ul id="search-results" class="divide-y divide-white/10"></ul>
           </div>
         </div>
-        <div id="chips" class="flex flex-wrap items-center gap-2 mt-3"><span class="text-xs font-medium text-white/70 mr-1">Popular:</span></div>
+        <div id="chips" class="flex flex-wrap items-center gap-2 mt-3"><span class="text-xs uppercase tracking-[0.14em] font-semibold text-white/70 mr-1">Popular:</span></div>
       </section>
 
       <div id="loading-state" class="hidden py-20 flex flex-col items-center justify-center gap-4" role="status">
-        <div class="w-12 h-12 rounded-full border-4 border-white/25 border-t-white animate-spin"></div>
+        <div class="w-10 h-10 rounded-full border-2 border-white/25 border-t-white animate-spin"></div>
         <p id="loading-text" class="text-sm font-medium text-white/85">Checking the skies...</p>
       </div>
 
       <div id="weather-content" class="space-y-6 hidden">
-        <section class="glass p-6 sm:p-8 shadow-2xl">
+        <section class="panel p-6 sm:p-8">
           <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
             <div class="space-y-3 flex-1 min-w-0">
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
-                  <div class="flex items-center gap-2 text-white/80 text-sm font-medium"><svg class="ic w-4 h-4"><use href="#i-pin"/></svg><span id="location-subtitle" class="truncate"></span></div>
-                  <h2 id="location-name" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-0.5 break-words"></h2>
+                  <div class="flex items-center gap-2 text-white/75 text-xs uppercase tracking-[0.12em] font-medium"><svg class="ic w-3.5 h-3.5"><use href="#i-pin"/></svg><span id="location-subtitle" class="truncate"></span></div>
+                  <h2 id="location-name" class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1 break-words"></h2>
                 </div>
                 <button id="fav-btn" type="button" class="btn fav shrink-0" aria-pressed="false" title="Save this location to Favorites"><svg class="ic star w-4 h-4"><use href="#i-star"/></svg><span>Favorite</span></button>
               </div>
               <div class="pt-1">
-                <span id="verdict-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 border border-white/30">Rain Check</span>
-                <p id="verdict-message" class="text-xl sm:text-2xl font-bold mt-2 leading-snug">Checking today's rain forecast...</p>
+                <span id="verdict-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-[11px] font-bold uppercase tracking-[0.14em] bg-white/15 border border-white/30">Rain Check</span>
+                <p id="verdict-message" class="text-xl sm:text-2xl font-semibold mt-2.5 leading-snug">Checking today's rain forecast...</p>
               </div>
             </div>
-            <div class="flex items-center justify-between md:flex-col md:items-end gap-4 bg-black/15 md:bg-transparent p-4 md:p-0 rounded-2xl">
-              <div class="flex items-center gap-3">
+            <div class="flex items-center justify-between md:flex-col md:items-end gap-4 bg-slate-950/30 md:bg-transparent p-4 md:p-0 rounded-none border border-white/15 md:border-0">
+              <div class="flex items-center gap-3.5">
                 <span id="current-icon" class="text-5xl sm:text-6xl leading-none select-none">⛅</span>
                 <div class="text-right">
-                  <div id="current-temp" class="text-4xl sm:text-5xl font-extrabold tracking-tight">--°</div>
+                  <div id="current-temp" class="font-display text-4xl sm:text-5xl font-bold tracking-tight">--°</div>
                   <div id="current-desc" class="text-sm text-white/80 font-medium">--</div>
                 </div>
               </div>
             </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/15">
-            <div class="tile p-3.5"><div class="text-xs text-white/70 font-medium">Peak Rain Chance</div><div id="metric-peak-prob" class="text-2xl font-bold mt-1">--%</div><div class="text-[11px] text-white/60 mt-0.5">Today's max</div></div>
-            <div class="tile p-3.5"><div class="text-xs text-white/70 font-medium">Expected Rain</div><div id="metric-rain-sum" class="text-2xl font-bold mt-1">-- mm</div><div class="text-[11px] text-white/60 mt-0.5">Today's total</div></div>
-            <div class="tile p-3.5"><div class="text-xs text-white/70 font-medium">Humidity</div><div id="metric-humidity" class="text-2xl font-bold mt-1">--%</div><div id="metric-current-rain" class="text-[11px] text-white/60 mt-0.5">Now: 0 mm</div></div>
-            <div class="tile p-3.5"><div class="text-xs text-white/70 font-medium">Wind Speed</div><div id="metric-wind" class="text-2xl font-bold mt-1">-- km/h</div><div class="text-[11px] text-white/60 mt-0.5">Current</div></div>
+            <div class="tile p-3.5"><div class="text-[11px] uppercase tracking-[0.12em] text-white/70 font-semibold">Peak Rain Chance</div><div id="metric-peak-prob" class="text-2xl font-bold mt-1.5">--%</div><div class="text-xs text-white/70 mt-0.5">Today's max</div></div>
+            <div class="tile p-3.5"><div class="text-[11px] uppercase tracking-[0.12em] text-white/70 font-semibold">Expected Rain</div><div id="metric-rain-sum" class="text-2xl font-bold mt-1.5">-- mm</div><div class="text-xs text-white/70 mt-0.5">Today's total</div></div>
+            <div class="tile p-3.5"><div class="text-[11px] uppercase tracking-[0.12em] text-white/70 font-semibold">Humidity</div><div id="metric-humidity" class="text-2xl font-bold mt-1.5">--%</div><div id="metric-current-rain" class="text-xs text-white/70 mt-0.5">Now: 0 mm</div></div>
+            <div class="tile p-3.5"><div class="text-[11px] uppercase tracking-[0.12em] text-white/70 font-semibold">Wind Speed</div><div id="metric-wind" class="text-2xl font-bold mt-1.5">-- km/h</div><div class="text-xs text-white/70 mt-0.5">Current</div></div>
           </div>
         </section>
 
-        <section class="glass p-5 sm:p-6">
+        <section class="panel p-5 sm:p-6">
           <div class="flex items-center justify-between mb-4">
-            <div><h3 class="text-lg font-bold tracking-tight">Next 24 Hours</h3><p class="text-xs text-white/70">Hourly rain probability, rainfall &amp; temperature</p></div>
-            <span class="text-xs text-white/65 hidden sm:inline">Scroll horizontally →</span>
+            <div><h3 class="font-display text-lg font-bold tracking-tight">Next 24 Hours</h3><p class="text-xs text-white/75">Hourly rain probability, rainfall &amp; temperature</p></div>
+            <span class="text-xs text-white/70 hidden sm:inline">Scroll horizontally →</span>
           </div>
-          <div id="hourly-container" class="flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory"></div>
+          <div id="hourly-container" class="flex gap-2.5 overflow-x-auto pb-2 snap-x snap-mandatory"></div>
         </section>
 
-        <section class="glass p-5 sm:p-6">
-          <div class="mb-4"><h3 class="text-lg font-bold tracking-tight">7-Day Rain Outlook</h3><p class="text-xs text-white/70">Daily peak rain chance, total rainfall &amp; temperature range</p></div>
-          <div id="daily-container" class="divide-y divide-white/10"></div>
+        <section class="panel p-5 sm:p-6">
+          <div class="mb-4"><h3 class="font-display text-lg font-bold tracking-tight">7-Day Rain Outlook</h3><p class="text-xs text-white/75">Daily peak rain chance, total rainfall &amp; temperature range</p></div>
+          <div id="daily-container" class="divide-y divide-white/15"></div>
         </section>
       </div>
     </div>
 
-    <!-- ============ FAVORITES PANEL ============ -->
     <div id="panel-favs" role="tabpanel" aria-labelledby="tab-favs" class="hidden">
       <div class="mb-4">
-        <h2 class="text-xl font-bold tracking-tight">Favorite places</h2>
-        <p id="fav-sub" class="text-xs text-white/70">Tap a place to see its latest forecast.</p>
+        <h2 class="font-display text-xl font-bold tracking-tight">Favorite places</h2>
+        <p id="fav-sub" class="text-xs text-white/75">Tap a place to see its latest forecast.</p>
       </div>
       <ul id="fav-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></ul>
-      <div id="fav-empty" class="glass p-10 text-center hidden">
-        <div class="mx-auto w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center"><svg class="ic w-7 h-7"><use href="#i-star"/></svg></div>
-        <h3 class="mt-4 text-lg font-bold">No favorite places yet</h3>
+      <div id="fav-empty" class="panel p-10 text-center hidden">
+        <div class="mx-auto w-14 h-14 rounded-none bg-slate-950/40 border border-white/20 flex items-center justify-center"><svg class="ic w-7 h-7"><use href="#i-star"/></svg></div>
+        <h3 class="font-display mt-4 text-lg font-bold">No favorite places yet</h3>
         <p class="mt-1 text-sm text-white/75 max-w-xs mx-auto">Tap the star on any forecast to keep the places you check most one tap away.</p>
         <button id="go-search" type="button" class="btn mt-5">Find a place</button>
       </div>
     </div>
   </main>
 
-  <footer class="mt-8 text-center text-xs text-white/60">
-    Weather data powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white transition">Open-Meteo</a>. No API keys required.
+  <footer class="mt-8 pt-4 border-t border-white/15 text-center text-xs text-white/70">
+    Weather data powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white transition-colors duration-150">Open-Meteo</a>. No API keys required.
   </footer>
 </div>
 
 <script>
 'use strict';
-/* =========================================================
-   Will It Rain? — sections:
-   1. Config  2. State & helpers  3. Network (abortable + cached)
-   4. Favorites store  5. Rendering  6. Actions  7. Events & init
-   ========================================================= */
 
-/* ---------- 1. Config ---------- */
 const FAV_KEY = 'willItRain.favorites.v1';
-const TTL = 10 * 60 * 1000;           // forecast cache lifetime
+const TTL = 10 * 60 * 1000;
 const CACHE_MAX = 20;
 const API = {
   forecast: 'https://api.open-meteo.com/v1/forecast',
@@ -207,7 +210,7 @@ const POPULAR = [
   { name: 'London', region: 'England, United Kingdom', lat: 51.5074, lon: -0.1278 },
   { name: 'New York', region: 'New York, United States', lat: 40.7128, lon: -74.006 }
 ];
-const WX = { // WMO weather code -> [icon, description]
+const WX = {
   0: ['☀️', 'Clear sky'], 1: ['🌤️', 'Mainly clear'], 2: ['⛅', 'Partly cloudy'], 3: ['☁️', 'Overcast'],
   45: ['🌫️', 'Foggy'], 48: ['🌫️', 'Depositing rime fog'],
   51: ['🌦️', 'Light drizzle'], 53: ['🌦️', 'Moderate drizzle'], 55: ['🌧️', 'Dense drizzle'],
@@ -221,16 +224,12 @@ const WX = { // WMO weather code -> [icon, description]
 };
 const wx = c => WX[c] || ['🌡️', 'Unknown'];
 
-/* ---------- 2. State & helpers ---------- */
 const state = { unit: 'C', tab: 'weather', loc: POPULAR[0], data: null, favs: [] };
 
 const $$ = s => [...document.querySelectorAll(s)];
-// ui.searchInput -> #search-input (lazy, cached lookup)
 const ui = new Proxy({}, { get: (c, k) => (c[k] ??= document.getElementById(k.replace(/[A-Z]/g, m => '-' + m.toLowerCase()))) });
 const show = (e, on) => e.classList.toggle('hidden', !on);
-const announce = msg => { ui.live.textContent = msg; };
 
-// Safe element builder: strings become text nodes, never HTML.
 const el = (tag, cls = '', kids = [], attrs = {}) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -241,13 +240,12 @@ const el = (tag, cls = '', kids = [], attrs = {}) => {
 const ic = (name, cls = 'w-4 h-4') => {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('class', 'ic ' + cls);
-  s.innerHTML = `<use href="#i-${name}"/>`; // static, trusted markup
+  s.innerHTML = `<use href="#i-${name}"/>`;
   return s;
 };
 
 const pct = v => Math.min(100, Math.max(0, Math.round(+v || 0)));
 const fmtT = c => { const v = parseFloat(c); return Number.isNaN(v) ? '--°' : `${Math.round(state.unit === 'F' ? v * 9 / 5 + 32 : v)}°`; };
-// Temperature span remembers its °C value so unit changes need no re-render.
 const temp = (c, cls) => { const s = el('span', cls, fmtT(c)); s.dataset.c = c ?? ''; return s; };
 
 const key = p => `${p.lat.toFixed(2)},${p.lon.toFixed(2)}`;
@@ -262,23 +260,22 @@ const hourLabel = h => (h === 0 ? '12 AM' : h === 12 ? '12 PM' : h > 12 ? `${h -
 const dayLabel = (s, i) => {
   if (i === 0) return 'Today';
   if (i === 1) return 'Tomorrow';
-  const [y, m, d] = s.split('-').map(Number); // avoid timezone shift
+  // Parse YYYY-MM-DD as local calendar date so UTC midnight never shifts the weekday.
+  const [y, m, d] = s.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 };
 
 function showError(msg) { ui.errorText.textContent = msg; show(ui.errorBanner, true); }
 const hideError = () => show(ui.errorBanner, false);
-// mode: 'loading' | 'content' | 'none'
 function setView(mode, text = 'Checking the skies...') {
   ui.loadingText.textContent = text;
   show(ui.loadingState, mode === 'loading');
   show(ui.weatherContent, mode === 'content');
 }
 
-/* ---------- 3. Network (abortable + cached) ---------- */
 let wxId = 0, wxCtl, searchCtl, searchTimer, results = [];
-const cache = new Map();        // forecast cache: key -> { t, d }
-const searchCache = new Map();  // geocoding cache: query -> results
+const cache = new Map();
+const searchCache = new Map();
 
 async function getJSON(url, signal) {
   const r = await fetch(url, { signal });
@@ -296,7 +293,6 @@ async function forecast(p, signal) {
   return d;
 }
 
-// Only the newest request may update the UI; older ones are aborted and ignored.
 async function loadWeather(p) {
   const id = ++wxId;
   wxCtl?.abort();
@@ -313,7 +309,7 @@ async function loadWeather(p) {
   } catch (e) {
     if (id !== wxId) return;
     console.error('Weather fetch error:', e);
-    setView(state.data ? 'content' : 'none');   // keep showing the last good forecast
+    setView(state.data ? 'content' : 'none');
     showError('Unable to load weather data right now. Please check your connection and try again.');
   } finally { clearTimeout(timer); }
 }
@@ -334,7 +330,6 @@ async function search(q) {
   }
 }
 
-/* ---------- 4. Favorites store (localStorage) ---------- */
 function loadFavs() {
   try {
     const raw = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'), out = [];
@@ -342,7 +337,7 @@ function loadFavs() {
       if (validPlace(f) && !out.some(o => same(o, f))) out.push({ name: f.name.trim(), region: typeof f.region === 'string' ? f.region : '', lat: f.lat, lon: f.lon });
     }
     return out;
-  } catch { return []; }   // corrupt JSON or storage blocked
+  } catch { return []; }
 }
 function persistFavs() {
   try { localStorage.setItem(FAV_KEY, JSON.stringify(state.favs)); }
@@ -350,17 +345,14 @@ function persistFavs() {
 }
 const isFav = p => state.favs.some(f => same(f, p));
 
-function addFav(p) { state.favs.push({ name: p.name, region: p.region || '', lat: p.lat, lon: p.lon }); }
-function removeFav(p) { state.favs = state.favs.filter(f => !same(f, p)); }
-
 function toggleFav() {
   const p = state.loc, was = isFav(p);
-  was ? removeFav(p) : addFav(p);
+  if (was) state.favs = state.favs.filter(f => !same(f, p));
+  else state.favs.push({ name: p.name, region: p.region || '', lat: p.lat, lon: p.lon });
   persistFavs(); renderFavs(); syncFavBtn(true);
-  announce(`${p.name} ${was ? 'removed from' : 'saved to'} favorites`);
+  ui.live.textContent = `${p.name} ${was ? 'removed from' : 'saved to'} favorites`;
 }
 
-/* ---------- 5. Rendering ---------- */
 function syncFavBtn(animate) {
   const on = isFav(state.loc), b = ui.favBtn;
   b.setAttribute('aria-pressed', on);
@@ -377,12 +369,12 @@ function renderFavs() {
   show(ui.favEmpty, n === 0);
   show(ui.favList, n > 0);
   ui.favSub.textContent = n ? `${n} saved ${n === 1 ? 'place' : 'places'}. Tap one to see its latest forecast.` : 'Nothing saved yet.';
-  ui.favList.replaceChildren(...state.favs.map(f => el('li', `fav-card glass relative hover:bg-white/25 ${same(f, state.loc) ? 'ring-2 ring-white/60' : ''}`, [
-    el('button', 'w-full text-left p-4 pr-14 rounded-3xl', [
-      el('div', 'text-lg font-bold truncate', f.name),
-      el('div', 'text-xs text-white/70 truncate', f.region || 'Saved location')
+  ui.favList.replaceChildren(...state.favs.map(f => el('li', `fav-card panel relative hover:bg-white/15 ${same(f, state.loc) ? 'ring-1 ring-white/80' : ''}`, [
+    el('button', 'w-full text-left p-4 pr-14 rounded-none', [
+      el('div', 'font-display text-lg font-bold truncate', f.name),
+      el('div', 'text-xs text-white/75 truncate', f.region || 'Saved location')
     ], { type: 'button', 'data-act': 'open', 'data-k': key(f) }),
-    el('button', 'absolute top-1/2 -translate-y-1/2 right-3 p-2 rounded-full text-white/70 hover:text-white hover:bg-white/20 transition', [ic('x')],
+    el('button', 'absolute top-1/2 -translate-y-1/2 right-3 p-2 rounded-none text-white/75 hover:text-white hover:bg-white/15 transition-colors duration-150', [ic('x')],
       { type: 'button', 'data-act': 'remove', 'data-k': key(f), 'aria-label': `Remove ${f.name} from favorites` })
   ])));
 }
@@ -407,36 +399,33 @@ function renderWeather() {
   ui.metricCurrentRain.textContent = `Now: ${rain.toFixed(1)} mm`;
   ui.metricWind.textContent = `${Math.round(+c.wind_speed_10m || 0)} km/h`;
 
-  // [badge, message, badge colors, background theme]
-  const v = raining ? ['☔ Raining Now', "It's raining right now — definitely bring an umbrella!", 'bg-blue-400/30 border-blue-200/40 text-blue-50', 'storm']
-    : peak >= 60 ? ['🌧️ High Chance of Rain', 'Likely to rain today — bring an umbrella.', 'bg-indigo-400/30 border-indigo-200/40 text-indigo-50', 'storm']
-    : peak >= 30 ? ['🌦️ Possible Showers', 'Possible showers later — consider packing a light jacket.', 'bg-amber-400/25 border-amber-200/40 text-amber-50', 'mixed']
-    : ['☀️ Dry Outlook', 'Unlikely to rain today — enjoy the clear skies!', 'bg-emerald-400/25 border-emerald-200/40 text-emerald-50', 'clear'];
+  const v = raining ? ['☔ Raining Now', "It's raining right now — definitely bring an umbrella!", 'bg-blue-400/25 border-blue-200/45 text-blue-50', 'storm']
+    : peak >= 60 ? ['🌧️ High Chance of Rain', 'Likely to rain today — bring an umbrella.', 'bg-indigo-400/25 border-indigo-200/45 text-indigo-50', 'storm']
+    : peak >= 30 ? ['🌦️ Possible Showers', 'Possible showers later — consider packing a light jacket.', 'bg-amber-400/25 border-amber-200/45 text-amber-50', 'mixed']
+    : ['☀️ Dry Outlook', 'Unlikely to rain today — enjoy the clear skies!', 'bg-emerald-400/25 border-emerald-200/45 text-emerald-50', 'clear'];
   ui.verdictBadge.textContent = v[0];
-  ui.verdictBadge.className = `inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${v[2]}`;
+  ui.verdictBadge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-[11px] font-bold uppercase tracking-[0.14em] border ${v[2]}`;
   ui.verdictMessage.textContent = v[1];
   setTheme(v[3]);
 
-  // Next 24 hours, starting at the current hour
   const start = Math.max(0, h.time.findIndex(t => t.startsWith((c.time || '').slice(0, 13))));
   const hours = document.createDocumentFragment();
   for (let i = start; i < Math.min(start + 24, h.time.length); i++) {
     const now = i === start, prob = pct(h.precipitation_probability?.[i]), mm = +h.precipitation?.[i] || 0, w = wx(h.weather_code?.[i]);
     const bar = prob >= 60 ? 'bg-sky-300' : prob >= 30 ? 'bg-sky-200/80' : 'bg-white/35';
-    hours.append(el('div', `snap-start shrink-0 w-20 rounded-2xl p-3 flex flex-col items-center justify-between gap-2 border transition-colors ${now ? 'bg-white/25 border-white/40 shadow-md' : 'bg-black/15 border-white/10 hover:bg-white/15'}`, [
+    hours.append(el('div', `snap-start shrink-0 w-20 rounded-none p-3 flex flex-col items-center justify-between gap-2 border transition-colors duration-150 ${now ? 'bg-white/15 border-white/45' : 'bg-slate-950/30 border-white/15 hover:bg-white/10'}`, [
       el('span', `text-xs font-semibold ${now ? '' : 'text-white/75'}`, now ? 'Now' : hourLabel(+h.time[i].slice(11, 13))),
       el('span', 'text-2xl leading-none select-none', w[0], { title: w[1] }),
       el('div', 'w-full flex flex-col items-center gap-1', [
         el('span', 'text-xs font-bold text-sky-200', `${prob}%`),
-        el('div', 'w-2.5 h-12 rounded-full bg-white/15 overflow-hidden flex items-end', el('div', `w-full rounded-full ${bar}`, '', { style: `height:${Math.max(8, prob)}%` })),
-        el('span', 'text-[10px] text-white/60', `${mm > 0 ? mm.toFixed(1) : 0}mm`)
+        el('div', 'w-2.5 h-12 rounded-none bg-white/15 overflow-hidden flex items-end', el('div', `w-full rounded-none ${bar}`, '', { style: `height:${Math.max(8, prob)}%` })),
+        el('span', 'text-[10px] text-white/70', `${mm > 0 ? mm.toFixed(1) : 0}mm`)
       ]),
       temp(h.temperature_2m?.[i], 'text-sm font-bold')
     ]));
   }
   ui.hourlyContainer.replaceChildren(hours);
 
-  // 7-day outlook
   const days = document.createDocumentFragment();
   for (let i = 0; i < Math.min(7, d.time.length); i++) {
     const prob = pct(d.precipitation_probability_max?.[i]), mm = +d.precipitation_sum?.[i] || 0, w = wx(d.weather_code?.[i]);
@@ -444,38 +433,37 @@ function renderWeather() {
     days.append(el('div', 'py-3.5 flex items-center justify-between gap-3 sm:gap-4', [
       el('div', 'flex items-center gap-3 w-28 sm:w-36 shrink-0', [
         el('span', 'text-2xl leading-none select-none', w[0], { title: w[1] }),
-        el('div', '', [el('div', 'text-sm font-semibold', dayLabel(d.time[i], i)), el('div', 'text-[11px] text-white/65 truncate max-w-[90px] sm:max-w-[110px]', w[1])])
+        el('div', '', [el('div', 'text-sm font-semibold', dayLabel(d.time[i], i)), el('div', 'text-xs text-white/70 truncate max-w-[90px] sm:max-w-[110px]', w[1])])
       ]),
       el('div', 'flex-1 flex items-center gap-2.5 max-w-xs', [
         el('span', 'text-xs font-bold text-sky-200 w-9 text-right shrink-0', `${prob}%`),
-        el('div', 'flex-1 h-2 rounded-full bg-black/20 overflow-hidden', el('div', `h-full rounded-full ${bar}`, '', { style: `width:${prob}%` })),
-        el('span', 'text-[11px] text-white/65 w-12 text-right hidden sm:inline shrink-0', `${mm.toFixed(1)} mm`)
+        el('div', 'flex-1 h-2 rounded-none bg-slate-950/40 overflow-hidden', el('div', `h-full rounded-none ${bar}`, '', { style: `width:${prob}%` })),
+        el('span', 'text-xs text-white/70 w-12 text-right hidden sm:inline shrink-0', `${mm.toFixed(1)} mm`)
       ]),
       el('div', 'flex items-center justify-end gap-2 w-20 shrink-0 text-sm', [
-        temp(d.temperature_2m_min?.[i], 'text-white/65 font-medium'), el('span', 'text-white/30', '/'), temp(d.temperature_2m_max?.[i], 'font-bold')
+        temp(d.temperature_2m_min?.[i], 'text-white/70 font-medium'), el('span', 'text-white/35', '/'), temp(d.temperature_2m_max?.[i], 'font-bold')
       ])
     ]));
   }
   ui.dailyContainer.replaceChildren(days);
 
   syncFavBtn();
-  renderFavs(); // refresh the "currently viewing" ring
+  renderFavs();
 }
 
 function renderDropdown(res) {
   results = res.map(p => ({ name: p.name, region: [p.admin1, p.country].filter(Boolean).join(', ') || 'Unknown region', lat: p.latitude, lon: p.longitude })).filter(validPlace);
   ui.searchResults.replaceChildren(...(results.length
-    ? results.map((p, i) => el('li', '', el('button', 'w-full text-left px-4 py-3 hover:bg-white/10 focus:bg-white/15 transition flex items-center justify-between gap-2', [
-        el('div', 'min-w-0', [el('div', 'text-sm font-semibold truncate', p.name), el('div', 'text-xs text-white/65 truncate', p.region)]),
-        el('span', 'text-xs text-white/40 font-mono shrink-0', `${p.lat.toFixed(1)}, ${p.lon.toFixed(1)}`)
+    ? results.map((p, i) => el('li', '', el('button', 'w-full text-left px-4 py-3 hover:bg-white/10 focus:bg-white/15 transition-colors duration-150 flex items-center justify-between gap-2', [
+        el('div', 'min-w-0', [el('div', 'text-sm font-semibold truncate', p.name), el('div', 'text-xs text-white/70 truncate', p.region)]),
+        el('span', 'text-xs text-white/50 font-mono shrink-0', `${p.lat.toFixed(1)}, ${p.lon.toFixed(1)}`)
       ], { type: 'button', 'data-i': i })))
-    : [el('li', 'px-4 py-3 text-sm text-white/60 text-center', 'No matching places found.')]));
+    : [el('li', 'px-4 py-3 text-sm text-white/70 text-center', 'No matching places found.')]));
   show(ui.searchDropdown, true);
   ui.searchInput.setAttribute('aria-expanded', 'true');
 }
 function closeDropdown() { show(ui.searchDropdown, false); ui.searchInput.setAttribute('aria-expanded', 'false'); }
 
-/* ---------- 6. Actions ---------- */
 function setTab(t, focus) {
   state.tab = t;
   $$('[role=tab]').forEach(b => {
@@ -483,11 +471,10 @@ function setTab(t, focus) {
     b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
     if (on && focus) b.focus();
   });
-  show(ui.panelWeather, t === 'weather');   // panels are only hidden, so weather data is never reset
+  show(ui.panelWeather, t === 'weather');
   show(ui.panelFavs, t === 'favs');
 }
 
-// Single entry point for search picks, popular chips and favorite cards.
 function choose(p, label = '') {
   clearTimeout(searchTimer); searchCtl?.abort(); closeDropdown();
   ui.searchInput.value = label; show(ui.clearSearch, !!label);
@@ -504,17 +491,17 @@ function setUnit(u) {
 function locate() {
   hideError();
   if (!navigator.geolocation) return showError('Geolocation is not supported by your browser. Please search for a city instead.');
-  const id = ++wxId;  // claim the UI; older weather requests are discarded
+  const id = ++wxId;
   wxCtl?.abort();
   setTab('weather');
   setView('loading', 'Finding your location...');
   navigator.geolocation.getCurrentPosition(async ({ coords: { latitude: lat, longitude: lon } }) => {
     let name = 'Your Location', region = `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
-    try {   // optional reverse geocoding; fall back to coordinates
+    try {
       const g = await getJSON(`${API.reverse}?latitude=${lat}&longitude=${lon}&localityLanguage=en`, AbortSignal.timeout?.(6000));
       name = g.city || g.locality || g.principalSubdivision || name;
       region = [g.principalSubdivision, g.countryName].filter(Boolean).join(', ') || region;
-    } catch { /* keep coordinates */ }
+    } catch {}
     if (id !== wxId) return;
     choose({ name, region, lat, lon });
   }, err => {
@@ -524,7 +511,6 @@ function locate() {
   }, { timeout: 10000 });
 }
 
-/* ---------- 7. Events & init ---------- */
 ui.chips.append(...POPULAR.map((p, i) => el('button', 'chip', p.name, { type: 'button', 'data-i': i })));
 ui.chips.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) choose(POPULAR[b.dataset.i]); });
 
@@ -556,25 +542,25 @@ ui.tabs.addEventListener('keydown', e => {
 });
 
 ui.goSearch.addEventListener('click', () => { setTab('weather'); ui.searchInput.focus(); });
-ui.favList.addEventListener('click', e => {   // delegated: open / remove
+ui.favList.addEventListener('click', e => {
   const b = e.target.closest('button[data-act]');
   const f = b && state.favs.find(x => key(x) === b.dataset.k);
   if (!f) return;
   if (b.dataset.act === 'open') return choose(f);
   b.closest('li').classList.add('leaving');
   setTimeout(() => {
-    removeFav(f); persistFavs(); renderFavs(); syncFavBtn(true);
-    announce(`${f.name} removed from favorites`);
+    state.favs = state.favs.filter(x => !same(x, f));
+    persistFavs(); renderFavs(); syncFavBtn(true);
+    ui.live.textContent = `${f.name} removed from favorites`;
     (ui.favList.querySelector('[data-act=open]') || ui.goSearch).focus();
   }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
 });
 
-// Keep favorites in sync across browser tabs
 addEventListener('storage', e => { if (e.key === FAV_KEY) { state.favs = loadFavs(); renderFavs(); syncFavBtn(); } });
 
 state.favs = loadFavs();
 renderFavs();
-loadWeather(POPULAR[0]);
+loadWeather(state.favs[0] || POPULAR[0]);
 </script>
 </body>
 </html>
