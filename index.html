@@ -28,7 +28,6 @@
     --wx-bolt: #fde047;
     --wx-snow: #e0f2fe;
     --surface: rgba(255, 255, 255, 0.045);
-    --surface-elevated: rgba(11, 20, 34, 0.88);
     --surface-hover: rgba(255, 255, 255, 0.09);
     --hairline: rgba(255, 255, 255, 0.11);
     --hairline-strong: rgba(255, 255, 255, 0.22);
@@ -191,6 +190,93 @@
     border-color: var(--hairline-strong);
   }
 
+  /* Hero Weather Illustration Animations (GPU transform + opacity only) */
+  .hero-art {
+    animation: art-in 360ms var(--ease-out) both;
+  }
+  @keyframes art-in {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .sun-rays-spin {
+    transform-box: view-box;
+    transform-origin: 90px 90px;
+    animation: sun-spin 56s linear infinite;
+  }
+  .sun-rays-spin-partly {
+    transform-box: view-box;
+    transform-origin: 118px 66px;
+    animation: sun-spin 56s linear infinite;
+  }
+  .sun-halo-pulse {
+    transform-box: view-box;
+    transform-origin: 90px 90px;
+    animation: halo-breathe 6.5s ease-in-out infinite;
+  }
+  .sun-halo-pulse-partly {
+    transform-box: view-box;
+    transform-origin: 118px 66px;
+    animation: halo-breathe 6.5s ease-in-out infinite;
+  }
+  .cloud-float {
+    animation: cloud-drift 8.5s ease-in-out infinite;
+  }
+  .cloud-float-slow {
+    animation: cloud-drift-alt 11.5s ease-in-out infinite;
+  }
+  .fog-drift-a { animation: fog-shift 7.5s ease-in-out infinite; }
+  .fog-drift-b { animation: fog-shift 9.5s ease-in-out -3s infinite; }
+
+  .rain-drop-a { animation: rain-fall 1.45s linear infinite; }
+  .rain-drop-b { animation: rain-fall 1.45s linear -0.5s infinite; }
+  .rain-drop-c { animation: rain-fall 1.45s linear -0.98s infinite; }
+
+  .snow-flake-a { animation: snow-fall 3.2s ease-in-out infinite; }
+  .snow-flake-b { animation: snow-fall 3.6s ease-in-out -1.4s infinite; }
+
+  .storm-bolt {
+    animation: bolt-flash 4.6s ease-in-out infinite;
+  }
+
+  @keyframes sun-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes halo-breathe {
+    0%, 100% { transform: scale(0.96); opacity: 0.84; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+  @keyframes cloud-drift {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(5px, -2px, 0); }
+  }
+  @keyframes cloud-drift-alt {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-6px, 2px, 0); }
+  }
+  @keyframes fog-shift {
+    0%, 100% { transform: translate3d(-4px, 0, 0); opacity: 0.55; }
+    50% { transform: translate3d(6px, 0, 0); opacity: 0.9; }
+  }
+  @keyframes rain-fall {
+    0% { transform: translate3d(2px, -6px, 0); opacity: 0; }
+    18% { opacity: 0.95; }
+    78% { opacity: 0.9; }
+    100% { transform: translate3d(-7px, 22px, 0); opacity: 0; }
+  }
+  @keyframes snow-fall {
+    0% { transform: translate3d(-2px, -4px, 0); opacity: 0; }
+    20% { opacity: 0.95; }
+    55% { transform: translate3d(4px, 11px, 0); opacity: 0.9; }
+    100% { transform: translate3d(-2px, 24px, 0); opacity: 0; }
+  }
+  @keyframes bolt-flash {
+    0%, 72%, 100% { opacity: 0.88; transform: scale(1); }
+    78% { opacity: 1; transform: scale(1.03); }
+    83% { opacity: 0.65; }
+    88% { opacity: 1; }
+  }
+
   /* Hourly scrollbar polish */
   .quiet-scroll {
     scrollbar-width: thin;
@@ -221,9 +307,7 @@
   @keyframes shimmer { 100% { transform: translateX(100%); } }
 
   /* Staggered calm reveal */
-  .reveal {
-    animation: rise 300ms var(--ease-out) both;
-  }
+  .reveal { animation: rise 300ms var(--ease-out) both; }
   .reveal-2 { animation-delay: 45ms; }
   .reveal-3 { animation-delay: 90ms; }
   @keyframes rise {
@@ -275,13 +359,19 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+    .rain-drop-a, .rain-drop-b, .rain-drop-c,
+    .snow-flake-a, .snow-flake-b {
+      animation: none !important;
+      opacity: 0.9 !important;
+      transform: none !important;
+    }
     .skeleton::after { display: none; }
   }
 </style>
 </head>
 <body class="min-h-screen font-sans tabular-nums text-slate-50 antialiased selection:bg-sky-300/30 bg-[#0b1c30]">
 
-<!-- Unified SVG Symbol Library (UI + Weather) -->
+<!-- Unified SVG Symbol Library (UI + Compact Weather Icons) -->
 <svg class="absolute w-0 h-0 overflow-hidden" aria-hidden="true">
   <defs>
     <!-- UI icons -->
@@ -292,11 +382,10 @@
     <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M12 3v1.5M4.2 12a7.8 7.8 0 0115.6 0H4.2zM12 12v6.2a2.1 2.1 0 01-4.2 0"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.68 5.43 6 .87-4.34 4.23 1.02 5.97L12 16.88 6.64 19.7l1.02-5.97L3.32 9.5l6-.87L12 3.2z"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.1 5.4M20 5v6h-6"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.8l3.2 1.8"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H12"/></symbol>
     <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></symbol>
 
-    <!-- Custom Weather Icons (cohesive rounded strokes + restrained semantic accents) -->
+    <!-- Compact Weather Icons (Hourly strip, 7-day rows, Saved cards, Readout bar) -->
     <symbol id="wx-clear" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="4.2" fill="var(--wx-sun)" fill-opacity="0.22" stroke="var(--wx-sun)" stroke-width="1.75"/>
       <g stroke="var(--wx-sun)" stroke-width="1.75" stroke-linecap="round">
@@ -450,15 +539,15 @@
       <!-- Layout-matched Skeleton Loading (zero layout jump) -->
       <div id="loading-state" class="hidden space-y-6" role="status" aria-label="Loading weather forecast">
         <div class="glass rounded-3xl p-6 sm:p-10 space-y-8">
-          <div class="flex items-start justify-between gap-4">
-            <div class="space-y-3 flex-1">
+          <div class="grid grid-cols-[1fr_auto] gap-6 items-start">
+            <div class="space-y-3">
               <div class="skeleton h-3.5 w-44"></div>
-              <div class="skeleton h-12 w-56 sm:w-72"></div>
-              <div class="skeleton h-6 w-32 rounded-full"></div>
-              <div class="skeleton h-5 w-64 sm:w-96"></div>
+              <div class="skeleton h-12 w-52 sm:w-64"></div>
+              <div class="skeleton h-6 w-32 rounded-full mt-4"></div>
+              <div class="skeleton h-6 w-60 sm:w-80"></div>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="skeleton w-16 h-16 sm:w-20 sm:h-20 rounded-full"></div>
+            <div class="flex flex-col items-end gap-4">
+              <div class="skeleton w-24 h-24 sm:w-36 sm:h-36 rounded-full"></div>
               <div class="skeleton h-14 w-24"></div>
             </div>
           </div>
@@ -478,58 +567,66 @@
       <!-- Main Weather View -->
       <div id="weather-content" class="space-y-6 hidden">
 
-        <!-- HERO: Engineered for the 50ms First Impression -->
-        <section id="hero-card" class="glass rounded-3xl p-6 sm:p-10 reveal" aria-labelledby="location-name">
-          <!-- Meta row -->
-          <div class="flex items-start justify-between gap-4 mb-6 sm:mb-8">
-            <div class="min-w-0 space-y-1">
-              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-white/65">
-                <span class="inline-flex items-center gap-1.5 min-w-0">
-                  <svg class="ic w-3.5 h-3.5 text-white/55"><use href="#i-pin"/></svg>
-                  <span id="location-subtitle" class="truncate"></span>
-                </span>
-                <span class="text-white/30" aria-hidden="true">·</span>
-                <span id="location-time" class="whitespace-nowrap"></span>
+        <!-- HERO: Engineered for the 50ms First Impression with Large Top-Right Condition Illustration -->
+        <section id="hero-card" class="glass relative overflow-hidden rounded-3xl p-6 sm:p-10 reveal" aria-labelledby="location-name">
+
+          <!-- Two-column non-overlapping hero layout:
+               Left column: City meta + controls (row 1) & Rain Verdict (row 2)
+               Right column: Large Top-Right Weather Illustration (row 1) & Temperature (row 2) -->
+          <div class="grid grid-cols-[1fr_auto] gap-x-4 sm:gap-x-8 gap-y-5 sm:gap-y-6 pb-7 sm:pb-8">
+
+            <!-- Row 1, Col 1: Location & Controls -->
+            <div class="min-w-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-white/65">
+                  <span class="inline-flex items-center gap-1.5 min-w-0">
+                    <svg class="ic w-3.5 h-3.5 text-white/55"><use href="#i-pin"/></svg>
+                    <span id="location-subtitle" class="truncate"></span>
+                  </span>
+                  <span class="text-white/30" aria-hidden="true">·</span>
+                  <span id="location-time" class="whitespace-nowrap"></span>
+                </div>
+                <h1 id="location-name" class="font-display text-[clamp(2.1rem,5vw,3.35rem)] font-medium tracking-[-0.025em] leading-[1.06] text-white break-words"></h1>
               </div>
-              <h1 id="location-name" class="font-display text-[clamp(2.15rem,5vw,3.4rem)] font-medium tracking-[-0.025em] leading-[1.05] text-white break-words"></h1>
+
+              <div class="flex items-center gap-2 shrink-0 sm:pt-1">
+                <button id="refresh-btn" type="button" class="pill-btn h-9 w-9 !p-0 text-white/75 hover:text-white" aria-label="Refresh forecast" title="Refresh forecast">
+                  <svg id="refresh-icon" class="ic w-4 h-4"><use href="#i-refresh"/></svg>
+                </button>
+                <button id="fav-btn" type="button" class="pill-btn fav-btn h-9 px-3.5" aria-pressed="false" title="Save this location">
+                  <svg class="ic star-svg w-3.5 h-3.5"><use href="#i-star"/></svg>
+                  <span id="fav-label">Save</span>
+                </button>
+              </div>
             </div>
 
-            <div class="flex items-center gap-2 shrink-0 pt-0.5">
-              <button id="refresh-btn" type="button" class="pill-btn h-9 w-9 !p-0 text-white/75 hover:text-white" aria-label="Refresh forecast" title="Refresh forecast">
-                <svg id="refresh-icon" class="ic w-4 h-4"><use href="#i-refresh"/></svg>
-              </button>
-              <button id="fav-btn" type="button" class="pill-btn fav-btn h-9 px-3.5" aria-pressed="false" title="Save this location">
-                <svg class="ic star-svg w-3.5 h-3.5"><use href="#i-star"/></svg>
-                <span id="fav-label" class="hidden sm:inline">Save</span>
-              </button>
-            </div>
-          </div>
+            <!-- Row 1, Col 2: Prominent Top-Right Condition Illustration -->
+            <div id="hero-illustration"
+              class="justify-self-end self-start -mt-2 -mr-2 sm:-mt-5 sm:-mr-4 w-[104px] h-[104px] sm:w-[152px] sm:h-[152px] md:w-[172px] md:h-[172px] flex items-center justify-center pointer-events-none select-none shrink-0"
+              aria-hidden="true"></div>
 
-          <!-- Primary focal row: Instant Rain Verdict + Editorial Temperature -->
-          <div class="flex flex-col-reverse sm:flex-row sm:items-end sm:justify-between gap-6 pb-7 sm:pb-8">
-            <div class="space-y-3 min-w-0 max-w-md">
+            <!-- Row 2, Col 1: Instant Rain Verdict -->
+            <div class="col-span-2 sm:col-span-1 self-end space-y-2.5 min-w-0 max-w-md">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.08] border border-white/[0.12]">
                 <span id="verdict-dot" class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
                 <span id="verdict-badge" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/90">Dry Outlook</span>
               </div>
-              <p id="verdict-message" class="text-[1.45rem] sm:text-[1.7rem] font-semibold tracking-[-0.02em] leading-[1.22] text-white"></p>
+              <p id="verdict-message" class="text-[1.4rem] sm:text-[1.68rem] font-semibold tracking-[-0.02em] leading-[1.22] text-white"></p>
               <p id="verdict-detail" class="text-sm text-white/70 leading-relaxed max-w-[46ch]"></p>
             </div>
 
-            <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-5 shrink-0">
-              <div id="current-icon-wrap" class="flex items-center justify-center w-[76px] h-[76px] sm:w-[92px] sm:h-[92px]" aria-hidden="true"></div>
-              <div class="text-right">
-                <div id="current-temp" class="font-display text-[clamp(4rem,9vw,5.65rem)] font-normal tracking-[-0.04em] leading-[0.9] text-white">--°</div>
-                <div class="mt-2 flex items-center justify-end gap-2 text-xs sm:text-sm font-medium text-white/72">
-                  <span id="current-desc">--</span>
-                  <span class="text-white/30" aria-hidden="true">·</span>
-                  <span id="current-hi-lo" class="whitespace-nowrap"></span>
-                </div>
+            <!-- Row 2, Col 2: Current Temperature & Hi/Lo -->
+            <div class="col-span-2 sm:col-span-1 self-end flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-end gap-2 sm:gap-2.5 pt-2 sm:pt-0 border-t border-white/[0.07] sm:border-0">
+              <div id="current-temp" class="font-display text-[clamp(3.6rem,8.5vw,5.4rem)] font-normal tracking-[-0.04em] leading-[0.88] text-white">--°</div>
+              <div class="flex items-center justify-end gap-2 text-xs sm:text-sm font-medium text-white/72">
+                <span id="current-desc">--</span>
+                <span class="text-white/30" aria-hidden="true">·</span>
+                <span id="current-hi-lo" class="whitespace-nowrap"></span>
               </div>
             </div>
           </div>
 
-          <!-- Open hairline metric strip (no nested box clutter) -->
+          <!-- Open hairline metric strip -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5 pt-6 border-t border-white/[0.10]">
             <div>
               <div class="text-[11px] uppercase tracking-[0.11em] text-white/55 font-medium">Peak Rain</div>
@@ -554,23 +651,40 @@
           </div>
         </section>
 
-        <!-- NEXT 24 HOURS: Interactive Probability Curve + Synced Hour Strip -->
+        <!-- NEXT 24 HOURS: Always-Initialized Selected Hour Summary + Interactive Curve -->
         <section class="glass rounded-3xl p-6 sm:p-8 reveal reveal-2" aria-labelledby="hourly-heading">
-          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-5">
             <div>
               <h2 id="hourly-heading" class="text-base font-semibold tracking-[-0.01em] text-white">Next 24 hours</h2>
-              <p class="text-xs text-white/60 mt-0.5">Drag or hover the curve to inspect rain chance hour by hour</p>
+              <p class="text-xs text-white/60 mt-0.5">Drag, hover, or tap any hour to inspect rain details</p>
             </div>
-            <div id="chart-readout" class="text-xs sm:text-sm font-medium text-sky-200 min-h-[1.25rem]" aria-live="polite"></div>
+
+            <!-- Selected Hour Details Bar (always synced to active point from initial render) -->
+            <div id="chart-readout"
+              class="inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3.5 py-2 rounded-2xl bg-white/[0.06] border border-white/[0.11] text-xs sm:text-[0.8125rem]"
+              aria-live="polite">
+              <span id="sel-time" class="font-semibold text-white">Now</span>
+              <span class="text-white/25" aria-hidden="true">·</span>
+              <span class="inline-flex items-center gap-1.5 text-white/90">
+                <span id="sel-icon" class="inline-flex items-center" aria-hidden="true"></span>
+                <span id="sel-desc">--</span>
+              </span>
+              <span class="text-white/25" aria-hidden="true">·</span>
+              <span id="sel-temp" class="font-semibold text-white">--°C</span>
+              <span class="text-white/25" aria-hidden="true">·</span>
+              <span id="sel-prob" class="font-semibold text-sky-200">--% rain</span>
+              <span class="text-white/25" aria-hidden="true">·</span>
+              <span id="sel-rain" class="text-white/75">-- mm</span>
+            </div>
           </div>
 
           <!-- Smooth SVG Probability Curve -->
-          <div id="chart-wrap" class="relative select-none touch-none px-1.5 mb-5 cursor-crosshair" aria-label="24-hour rain probability chart">
-            <div class="relative h-[116px]">
+          <div id="chart-wrap" class="relative select-none px-2.5 mb-5" aria-label="24-hour rain probability chart">
+            <div id="chart-stage" class="relative h-[116px] touch-none cursor-crosshair">
               <svg id="chart-svg" viewBox="0 0 720 112" preserveAspectRatio="none" class="w-full h-full block overflow-visible" aria-hidden="true"></svg>
-              <!-- Crisp HTML marker overlay (never stretches) -->
-              <div id="chart-cursor" class="absolute top-0 bottom-0 w-px bg-sky-200/50 pointer-events-none transition-opacity duration-150" style="left:0%"></div>
-              <div id="chart-dot" class="absolute w-3 h-3 -ml-[6px] -mt-[6px] rounded-full bg-sky-200 ring-4 ring-sky-300/25 shadow pointer-events-none transition-[transform,opacity] duration-100" style="left:0%;top:80%"></div>
+              <!-- Vertical selection line & circular marker (positioned from exact curve coordinates) -->
+              <div id="chart-cursor" class="absolute top-0 bottom-0 w-px bg-sky-200/55 pointer-events-none" style="left:0%"></div>
+              <div id="chart-dot" class="absolute w-3 h-3 -ml-[6px] -mt-[6px] rounded-full bg-sky-200 ring-4 ring-sky-300/25 shadow pointer-events-none" style="left:0%;top:80%"></div>
             </div>
             <div class="flex justify-between text-[10px] font-medium text-white/45 mt-1.5 px-0.5" aria-hidden="true">
               <span id="axis-0">Now</span>
@@ -656,20 +770,264 @@ const POPULAR = [
   { name: 'New York', region: 'New York, United States', lat: 40.7128, lon: -74.006 }
 ];
 
-// WMO code -> [svgSymbolId, concise label]
+// WMO code -> [compactIconId, concise label, heroIllustrationKey]
 const WX = {
-  0: ['wx-clear', 'Clear sky'], 1: ['wx-partly', 'Mainly clear'], 2: ['wx-partly', 'Partly cloudy'], 3: ['wx-cloud', 'Overcast'],
-  45: ['wx-fog', 'Foggy'], 48: ['wx-fog', 'Rime fog'],
-  51: ['wx-drizzle', 'Light drizzle'], 53: ['wx-drizzle', 'Drizzle'], 55: ['wx-rain', 'Dense drizzle'],
-  56: ['wx-drizzle', 'Freezing drizzle'], 57: ['wx-rain', 'Heavy freezing drizzle'],
-  61: ['wx-drizzle', 'Light rain'], 63: ['wx-rain', 'Moderate rain'], 65: ['wx-heavy-rain', 'Heavy rain'],
-  66: ['wx-rain', 'Freezing rain'], 67: ['wx-heavy-rain', 'Heavy freezing rain'],
-  71: ['wx-snow', 'Light snow'], 73: ['wx-snow', 'Snow'], 75: ['wx-snow', 'Heavy snow'], 77: ['wx-snow', 'Snow grains'],
-  80: ['wx-drizzle', 'Light showers'], 81: ['wx-rain', 'Showers'], 82: ['wx-heavy-rain', 'Heavy showers'],
-  85: ['wx-snow', 'Light snow showers'], 86: ['wx-snow', 'Heavy snow showers'],
-  95: ['wx-storm', 'Thunderstorm'], 96: ['wx-storm', 'Thunderstorm & hail'], 99: ['wx-storm', 'Severe storm']
+  0: ['wx-clear', 'Clear sky', 'clear'],
+  1: ['wx-clear', 'Mainly clear', 'clear'],
+  2: ['wx-partly', 'Partly cloudy', 'partly'],
+  3: ['wx-cloud', 'Overcast', 'cloudy'],
+  45: ['wx-fog', 'Foggy', 'fog'],
+  48: ['wx-fog', 'Rime fog', 'fog'],
+  51: ['wx-drizzle', 'Light drizzle', 'rain'],
+  53: ['wx-drizzle', 'Drizzle', 'rain'],
+  55: ['wx-rain', 'Dense drizzle', 'rain'],
+  56: ['wx-drizzle', 'Freezing drizzle', 'rain'],
+  57: ['wx-rain', 'Heavy freezing drizzle', 'rain'],
+  61: ['wx-drizzle', 'Light rain', 'rain'],
+  63: ['wx-rain', 'Moderate rain', 'rain'],
+  65: ['wx-heavy-rain', 'Heavy rain', 'rain'],
+  66: ['wx-rain', 'Freezing rain', 'rain'],
+  67: ['wx-heavy-rain', 'Heavy freezing rain', 'rain'],
+  71: ['wx-snow', 'Light snow', 'snow'],
+  73: ['wx-snow', 'Snow', 'snow'],
+  75: ['wx-snow', 'Heavy snow', 'snow'],
+  77: ['wx-snow', 'Snow grains', 'snow'],
+  80: ['wx-drizzle', 'Light showers', 'rain'],
+  81: ['wx-rain', 'Showers', 'rain'],
+  82: ['wx-heavy-rain', 'Heavy showers', 'rain'],
+  85: ['wx-snow', 'Light snow showers', 'snow'],
+  86: ['wx-snow', 'Heavy snow showers', 'snow'],
+  95: ['wx-storm', 'Thunderstorm', 'storm'],
+  96: ['wx-storm', 'Thunderstorm & hail', 'storm'],
+  99: ['wx-storm', 'Severe storm', 'storm']
 };
-const wx = c => WX[c] || ['wx-unknown', 'Variable'];
+const wx = c => WX[c] || ['wx-unknown', 'Variable', 'cloudy'];
+
+// Large Top-Right Hero Weather Illustrations (180x180 vector art)
+const CLOUD_PATH = 'M 46 136 H 128 A 23 23 0 1 0 118 92.3 A 32 32 0 0 0 54 93.5 A 22 22 0 1 0 46 136 Z';
+const SUN_RAYS_12 = Array.from({ length: 12 }, (_, i) => {
+  const deg = i * 30;
+  const long = i % 2 === 0;
+  const y1 = long ? 13 : 21;
+  const y2 = 34;
+  return `<line x1="90" y1="${y1}" x2="90" y2="${y2}" stroke="url(#heroRayGrad)" stroke-width="${long ? 4.4 : 3.4}" stroke-linecap="round" transform="rotate(${deg} 90 90)"/>`;
+}).join('');
+const PARTLY_RAYS_10 = Array.from({ length: 10 }, (_, i) => {
+  const deg = i * 36;
+  return `<line x1="118" y1="14" x2="118" y2="27" stroke="url(#heroRayGradP)" stroke-width="3.4" stroke-linecap="round" transform="rotate(${deg} 118 66)"/>`;
+}).join('');
+
+function getHeroIllustrationMarkup(kind) {
+  switch (kind) {
+    case 'clear':
+      return `<svg class="hero-art w-full h-full overflow-visible" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroSunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.46"/>
+            <stop offset="52%" stop-color="#f59e0b" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="heroSunCore" cx="38%" cy="34%" r="68%">
+            <stop offset="0%" stop-color="#fffbeb"/>
+            <stop offset="34%" stop-color="#fde047"/>
+            <stop offset="72%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#ea580c"/>
+          </radialGradient>
+          <linearGradient id="heroRayGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.55"/>
+          </linearGradient>
+        </defs>
+        <circle class="sun-halo-pulse" cx="90" cy="90" r="82" fill="url(#heroSunGlow)"/>
+        <g class="sun-rays-spin">${SUN_RAYS_12}</g>
+        <circle cx="90" cy="90" r="41" fill="url(#heroSunCore)"/>
+        <path d="M 65 76 A 30 30 0 0 1 94 56" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.42"/>
+      </svg>`;
+
+    case 'partly':
+      return `<svg class="hero-art w-full h-full overflow-visible" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroSunGlowP" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.42"/>
+            <stop offset="56%" stop-color="#f59e0b" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="heroSunCoreP" cx="38%" cy="35%" r="68%">
+            <stop offset="0%" stop-color="#fffbeb"/>
+            <stop offset="40%" stop-color="#fde047"/>
+            <stop offset="78%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </radialGradient>
+          <linearGradient id="heroRayGradP" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.48"/>
+          </linearGradient>
+          <linearGradient id="heroPartlyCloud" x1="82%" y1="5%" x2="22%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+            <stop offset="52%" stop-color="#e2e8f0" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.88"/>
+          </linearGradient>
+        </defs>
+        <circle class="sun-halo-pulse-partly" cx="118" cy="66" r="64" fill="url(#heroSunGlowP)"/>
+        <g class="sun-rays-spin-partly">${PARTLY_RAYS_10}</g>
+        <circle cx="118" cy="66" r="30" fill="url(#heroSunCoreP)"/>
+        <g class="cloud-float" transform="translate(-8, 10) scale(0.94)">
+          <path d="${CLOUD_PATH}" fill="url(#heroPartlyCloud)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+        </g>
+      </svg>`;
+
+    case 'cloudy':
+      return `<svg class="hero-art w-full h-full overflow-visible" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroCloudGlow" cx="52%" cy="48%" r="50%">
+            <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#94a3b8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="heroCloudBack" x1="30%" y1="0%" x2="70%" y2="100%">
+            <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#64748b" stop-opacity="0.62"/>
+          </linearGradient>
+          <linearGradient id="heroCloudFront" x1="30%" y1="0%" x2="65%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.95"/>
+            <stop offset="56%" stop-color="#cbd5e1" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.88"/>
+          </linearGradient>
+        </defs>
+        <circle cx="92" cy="96" r="76" fill="url(#heroCloudGlow)"/>
+        <g class="cloud-float-slow" transform="translate(34, -4) scale(0.76)">
+          <path d="${CLOUD_PATH}" fill="url(#heroCloudBack)"/>
+        </g>
+        <g class="cloud-float" transform="translate(-4, 6)">
+          <path d="${CLOUD_PATH}" fill="url(#heroCloudFront)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"/>
+        </g>
+      </svg>`;
+
+    case 'fog':
+      return `<svg class="hero-art w-full h-full overflow-visible" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <linearGradient id="heroFogCloud" x1="30%" y1="0%" x2="60%" y2="100%">
+            <stop offset="0%" stop-color="#f1f5f9" stop-opacity="0.86"/>
+            <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.76"/>
+          </linearGradient>
+          <linearGradient id="heroMistBar" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.08"/>
+            <stop offset="30%" stop-color="#e2e8f0" stop-opacity="0.75"/>
+            <stop offset="70%" stop-color="#e2e8f0" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.08"/>
+          </linearGradient>
+        </defs>
+        <g class="cloud-float" transform="translate(4, -14) scale(0.92)">
+          <path d="${CLOUD_PATH}" fill="url(#heroFogCloud)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+        </g>
+        <g stroke="url(#heroMistBar)" stroke-width="5.5" stroke-linecap="round">
+          <line class="fog-drift-a" x1="32" y1="128" x2="148" y2="128"/>
+          <line class="fog-drift-b" x1="42" y1="143" x2="138" y2="143"/>
+          <line class="fog-drift-a" x1="56" y1="158" x2="124" y2="158"/>
+        </g>
+      </svg>`;
+
+    case 'rain':
+      return `<svg class="hero-art w-full h-full overflow-visible" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroRainGlow" cx="50%" cy="46%" r="52%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="heroRainBack" x1="25%" y1="0%" x2="70%" y2="100%">
+            <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.78"/>
+            <stop offset="100%" stop-color="#475569" stop-opacity="0.72"/>
+          </linearGradient>
+          <linearGradient id="heroRainFront" x1="30%" y1="0%" x2="65%" y2="100%">
+            <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.95"/>
+            <stop offset="58%" stop-color="#94a3b8" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#64748b" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+        <circle cx="90" cy="86" r="76" fill="url(#heroRainGlow)"/>
+        <g class="cloud-float-slow" transform="translate(32, -20) scale(0.76)">
+          <path d="${CLOUD_PATH}" fill="url(#heroRainBack)"/>
+        </g>
+        <g class="cloud-float" transform="translate(-4, -14) scale(0.95)">
+          <path d="${CLOUD_PATH}" fill="url(#heroRainFront)" stroke="rgba(224,242,254,0.36)" stroke-width="1.2"/>
+        </g>
+        <g stroke-linecap="round">
+          <line class="rain-drop-a" x1="56" y1="126" x2="50" y2="142" stroke="#7dd3fc" stroke-width="3.6"/>
+          <line class="rain-drop-b" x1="80" y1="130" x2="74" y2="146" stroke="#bae6fd" stroke-width="3.6"/>
+          <line class="rain-drop-c" x1="104" y1="126" x2="98" y2="142" stroke="#7dd3fc" stroke-width="3.6"/>
+          <line class="rain-drop-a" x1="126" y1="130" x2="120" y2="146" stroke="#bae6fd" stroke-width="3.6"/>
+          <line class="rain-drop-c" x1="68" y1="138" x2="62" y2="154" stroke="#38bdf8" stroke-width="3.2"/>
+          <line class="rain-drop-b" x1="115" y1="138" x2="109" y2="154" stroke="#38bdf8" stroke-width="3.2"/>
+        </g>
+      </svg>`;
+
+    case 'storm':
+      return `<svg class="hero-art w-full h-full overflow-visible" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroStormGlow" cx="50%" cy="54%" r="52%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.24"/>
+            <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="heroStormBack" x1="25%" y1="0%" x2="70%" y2="100%">
+            <stop offset="0%" stop-color="#64748b" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="#334155" stop-opacity="0.82"/>
+          </linearGradient>
+          <linearGradient id="heroStormFront" x1="30%" y1="0%" x2="65%" y2="100%">
+            <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.92"/>
+            <stop offset="52%" stop-color="#64748b" stop-opacity="0.94"/>
+            <stop offset="100%" stop-color="#334155" stop-opacity="0.96"/>
+          </linearGradient>
+          <linearGradient id="heroBoltGrad" x1="0%" y1="0%" x2="40%" y2="100%">
+            <stop offset="0%" stop-color="#fef9c3"/>
+            <stop offset="50%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+        </defs>
+        <circle cx="92" cy="96" r="78" fill="url(#heroStormGlow)"/>
+        <g class="cloud-float-slow" transform="translate(32, -22) scale(0.76)">
+          <path d="${CLOUD_PATH}" fill="url(#heroStormBack)"/>
+        </g>
+        <g class="cloud-float" transform="translate(-4, -16) scale(0.95)">
+          <path d="${CLOUD_PATH}" fill="url(#heroStormFront)" stroke="rgba(226,232,240,0.32)" stroke-width="1.2"/>
+        </g>
+        <g stroke-linecap="round">
+          <line class="rain-drop-a" x1="56" y1="126" x2="50" y2="142" stroke="#7dd3fc" stroke-width="3.2"/>
+          <line class="rain-drop-b" x1="124" y1="126" x2="118" y2="142" stroke="#7dd3fc" stroke-width="3.2"/>
+          <line class="rain-drop-c" x1="68" y1="138" x2="62" y2="152" stroke="#38bdf8" stroke-width="2.8"/>
+        </g>
+        <path class="storm-bolt" d="M 96 106 L 78 136 H 93 L 84 166 L 114 128 H 97 L 107 106 Z" fill="url(#heroBoltGrad)" stroke="#fef08a" stroke-width="0.9" stroke-linejoin="round"/>
+      </svg>`;
+
+    case 'snow':
+      return `<svg class="hero-art w-full h-full overflow-visible" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroSnowGlow" cx="50%" cy="48%" r="52%">
+            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="heroSnowCloud" x1="30%" y1="0%" x2="65%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="60%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.86"/>
+          </linearGradient>
+        </defs>
+        <circle cx="90" cy="86" r="76" fill="url(#heroSnowGlow)"/>
+        <g class="cloud-float" transform="translate(0, -14) scale(0.95)">
+          <path d="${CLOUD_PATH}" fill="url(#heroSnowCloud)" stroke="rgba(255,255,255,0.48)" stroke-width="1.2"/>
+        </g>
+        <g fill="#e0f2fe">
+          <circle class="snow-flake-a" cx="56" cy="132" r="3.4"/>
+          <circle class="snow-flake-b" cx="80" cy="136" r="4"/>
+          <circle class="snow-flake-a" cx="104" cy="130" r="3.4"/>
+          <circle class="snow-flake-b" cx="126" cy="136" r="3.6"/>
+          <circle class="snow-flake-a" cx="92" cy="146" r="3"/>
+        </g>
+      </svg>`;
+
+    default:
+      return getHeroIllustrationMarkup('cloudy');
+  }
+}
 
 const state = {
   unit: 'C',
@@ -678,7 +1036,8 @@ const state = {
   data: null,
   fetchedAt: 0,
   hours: [],
-  activeHour: 0,
+  chartPoints: [],
+  selectedHourIndex: 0,
   favs: []
 };
 
@@ -722,9 +1081,11 @@ const wxIcon = (symbolId, cls = 'w-6 h-6') => {
 // Unit-aware formatters
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const pct = v => clamp(Math.round(+v || 0), 0, 100);
-const fmtT = c => {
+const fmtT = (c, withUnit = false) => {
   const v = parseFloat(c);
-  return Number.isNaN(v) ? '--°' : `${Math.round(state.unit === 'F' ? v * 9 / 5 + 32 : v)}°`;
+  if (Number.isNaN(v)) return withUnit ? `--°${state.unit}` : '--°';
+  const rounded = Math.round(state.unit === 'F' ? v * 9 / 5 + 32 : v);
+  return withUnit ? `${rounded}°${state.unit}` : `${rounded}°`;
 };
 const fmtRain = mmVal => {
   const v = Math.max(0, parseFloat(mmVal) || 0);
@@ -751,6 +1112,66 @@ const validPlace = p => p && typeof p.name === 'string' && p.name.trim() &&
   Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
 
 const hourLabel = h => (h === 0 ? '12 AM' : h === 12 ? '12 PM' : h > 12 ? `${h - 12} PM` : `${h} AM`);
+
+// Timezone-safe local ISO minute parser (avoids browser-local timezone shifts)
+function parseLocalIsoMinutes(iso) {
+  if (typeof iso !== 'string' || iso.length < 16) return NaN;
+  const y = +iso.slice(0, 4), mo = +iso.slice(5, 7), d = +iso.slice(8, 10);
+  const h = +iso.slice(11, 13), mi = +iso.slice(14, 16);
+  if ([y, mo, d, h, mi].some(Number.isNaN)) return NaN;
+  return Date.UTC(y, mo - 1, d, h, mi) / 60000;
+}
+
+function getBrowserLocalIso() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+}
+
+function findNearestHourIndex(hourlyTimes, currentIso) {
+  if (!Array.isArray(hourlyTimes) || !hourlyTimes.length) return 0;
+  const refIso = typeof currentIso === 'string' && currentIso.length >= 13 ? currentIso : getBrowserLocalIso();
+  const exactHourPrefix = refIso.slice(0, 13);
+  const exactIdx = hourlyTimes.findIndex(t => typeof t === 'string' && t.startsWith(exactHourPrefix));
+  if (exactIdx !== -1) return exactIdx;
+
+  const targetMin = parseLocalIsoMinutes(refIso);
+  if (Number.isNaN(targetMin)) return 0;
+
+  let bestIdx = 0, bestDiff = Infinity;
+  for (let i = 0; i < hourlyTimes.length; i++) {
+    const mins = parseLocalIsoMinutes(hourlyTimes[i]);
+    if (Number.isNaN(mins)) continue;
+    const diff = Math.abs(mins - targetMin);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestIdx = i;
+    }
+  }
+  return bestIdx;
+}
+
+function calculateInitialHourIndex(hours, currentIso) {
+  if (!hours.length) return 0;
+  const refIso = typeof currentIso === 'string' && currentIso.length >= 13 ? currentIso : getBrowserLocalIso();
+  const exactIdx = hours.findIndex(item => item.iso && item.iso.startsWith(refIso.slice(0, 13)));
+  if (exactIdx !== -1) return exactIdx;
+
+  const targetMin = parseLocalIsoMinutes(refIso);
+  if (Number.isNaN(targetMin)) return 0;
+  let bestIdx = 0, bestDiff = Infinity;
+  for (let i = 0; i < hours.length; i++) {
+    const mins = parseLocalIsoMinutes(hours[i].iso);
+    if (Number.isNaN(mins)) continue;
+    const diff = Math.abs(mins - targetMin);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestIdx = i;
+    }
+  }
+  return bestIdx;
+}
+
 const formatLocalTime = iso => {
   if (!iso || iso.length < 16) return '';
   const h = +iso.slice(11, 13), m = iso.slice(14, 16);
@@ -778,7 +1199,7 @@ function setView(mode) {
   show(ui.weatherContent, mode === 'content');
 }
 
-// Toast with optional Undo (Peak-End feedback)
+// Toast with optional Undo
 let toastTimer, toastUndoFn = null;
 function hideToast() {
   clearTimeout(toastTimer);
@@ -1007,13 +1428,13 @@ function computeRainInsight(raining, hours, peakProb, peakLabel) {
   if (raining) {
     const clearSlot = next12.find((x, i) => i > 0 && x.prob < 30);
     return clearSlot
-      ? `Rain likely easing around ${clearSlot.label}.`
+      ? `Rain likely easing around ${clearSlot.clockLabel}.`
       : 'Unsteady rain expected through the next several hours.';
   }
   const likely = hours.find((x, i) => i > 0 && x.prob >= 55);
-  if (likely) return `Rain likely around ${likely.label}, peaking at ${peakProb}%${peakLabel ? ` (${peakLabel})` : ''}.`;
+  if (likely) return `Rain likely around ${likely.clockLabel}, peaking at ${peakProb}%${peakLabel ? ` (${peakLabel})` : ''}.`;
   const chance = hours.find((x, i) => i > 0 && x.prob >= 30);
-  if (chance) return `Passing shower risk near ${chance.label} (${chance.prob}% chance).`;
+  if (chance) return `Passing shower risk near ${chance.clockLabel} (${chance.prob}% chance).`;
   if (peakProb >= 30) return `Modest chance of rain today (${peakProb}% peak${peakLabel ? ` around ${peakLabel}` : ''}).`;
   return 'Dry conditions expected through the next 24 hours.';
 }
@@ -1033,12 +1454,16 @@ function buildSmoothCurve(points) {
 
 function renderChart() {
   const hrs = state.hours;
+  state.chartPoints = [];
   if (!hrs.length) return;
+
   const maxIdx = Math.max(1, hrs.length - 1);
-  const pts = hrs.map((item, i) => ({
-    x: (i / maxIdx) * VB_W,
-    y: PAD_TOP + (1 - item.prob / 100) * CHART_H
-  }));
+  const pts = hrs.map((item, i) => {
+    const x = (i / maxIdx) * VB_W;
+    const y = PAD_TOP + (1 - item.prob / 100) * CHART_H;
+    return { x, y, xPct: (x / VB_W) * 100, yPct: (y / VB_H) * 100 };
+  });
+  state.chartPoints = pts;
 
   const lineD = buildSmoothCurve(pts);
   const baseY = PAD_TOP + CHART_H;
@@ -1067,27 +1492,34 @@ function renderChart() {
     node('path', { d: lineD, fill: 'none', stroke: '#bae6fd', 'stroke-width': '2', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' })
   );
 
-  // Axis time labels
   [0, 6, 12, 18, hrs.length - 1].forEach(idx => {
     const labelEl = document.getElementById(`axis-${idx === hrs.length - 1 ? 23 : idx}`);
-    if (labelEl && hrs[idx]) labelEl.textContent = hrs[idx].isNow ? 'Now' : hrs[idx].label;
+    if (labelEl && hrs[idx]) labelEl.textContent = hrs[idx].label;
   });
 }
 
+function updateSelectedHourSummary(idx) {
+  const item = state.hours[idx];
+  if (!item) return;
+  ui.selTime.textContent = item.fullLabel;
+  ui.selIcon.replaceChildren(wxIcon(item.iconId, 'w-4 h-4'));
+  ui.selDesc.textContent = item.desc;
+  ui.selTemp.textContent = fmtT(item.tempC, true);
+  ui.selProb.textContent = `${item.prob}% rain`;
+  ui.selRain.textContent = fmtRain(item.mm);
+}
+
 function selectHour(idx, scrollStrip = false) {
-  if (!state.hours.length) return;
+  if (!state.hours.length || !state.chartPoints.length) return;
   const clamped = clamp(idx, 0, state.hours.length - 1);
-  state.activeHour = clamped;
-  const item = state.hours[clamped];
-  const maxIdx = Math.max(1, state.hours.length - 1);
-  const leftPct = (clamped / maxIdx) * 100;
-  const topPct = ((PAD_TOP + (1 - item.prob / 100) * CHART_H) / VB_H) * 100;
+  state.selectedHourIndex = clamped;
 
-  ui.chartCursor.style.left = `${leftPct}%`;
-  ui.chartDot.style.left = `${leftPct}%`;
-  ui.chartDot.style.top = `${topPct}%`;
+  const pt = state.chartPoints[clamped];
+  ui.chartCursor.style.left = `${pt.xPct}%`;
+  ui.chartDot.style.left = `${pt.xPct}%`;
+  ui.chartDot.style.top = `${pt.yPct}%`;
 
-  ui.chartReadout.textContent = `${item.fullLabel} · ${item.prob}% rain · ${fmtRain(item.mm)} · ${fmtT(item.tempC)} · ${item.desc}`;
+  updateSelectedHourSummary(clamped);
 
   const pills = $$('#hourly-container button[data-h]');
   pills.forEach((btn, i) => {
@@ -1110,20 +1542,22 @@ function renderWeather() {
   const peak = pct(d.precipitation_probability_max?.[0]);
   const rain = +(c.rain ?? c.precipitation) || 0, raining = rain > 0;
 
-  // Prepare next 24 hours
-  const start = Math.max(0, h.time.findIndex(t => t.startsWith((c.time || '').slice(0, 13))));
+  // Build 24-hour window anchored to current local hour (or nearest available hour)
+  const start = findNearestHourIndex(h.time, c.time);
   state.hours = [];
   let maxHProb = -1, maxHLabel = '';
   for (let i = start; i < Math.min(start + 24, h.time.length); i++) {
     const isNow = i === start;
     const hrNum = +h.time[i].slice(11, 13);
-    const label = isNow ? 'Now' : hourLabel(hrNum);
+    const clock = hourLabel(hrNum);
     const prob = pct(h.precipitation_probability?.[i]);
     const w = wx(h.weather_code?.[i]);
-    if (prob > maxHProb) { maxHProb = prob; maxHLabel = isNow ? 'now' : hourLabel(hrNum); }
+    if (prob > maxHProb) { maxHProb = prob; maxHLabel = isNow ? 'now' : clock; }
     state.hours.push({
-      label,
-      fullLabel: isNow ? 'Now' : hourLabel(hrNum),
+      iso: h.time[i],
+      label: isNow ? 'Now' : clock,
+      clockLabel: clock,
+      fullLabel: isNow ? `Now · ${clock}` : clock,
       isNow,
       prob,
       mm: +h.precipitation?.[i] || 0,
@@ -1133,11 +1567,14 @@ function renderWeather() {
     });
   }
 
-  // Hero meta & temperatures
+  // Hero meta, large top-right condition illustration & temperatures
   ui.locationName.textContent = loc.name;
   ui.locationSubtitle.textContent = loc.region || 'Selected location';
   ui.locationTime.textContent = formatLocalTime(c.time);
-  ui.currentIconWrap.replaceChildren(wxIcon(info[0], 'w-[74px] h-[74px] sm:w-[90px] sm:h-[90px]'));
+
+  const heroArtKey = raining && info[2] !== 'storm' && info[2] !== 'snow' ? 'rain' : info[2];
+  ui.heroIllustration.innerHTML = getHeroIllustrationMarkup(heroArtKey);
+
   ui.currentTemp.dataset.c = c.temperature_2m ?? '';
   ui.currentTemp.textContent = fmtT(c.temperature_2m);
   ui.currentDesc.textContent = info[1];
@@ -1175,19 +1612,25 @@ function renderWeather() {
   ui.verdictDot.className = `w-2 h-2 rounded-full ${v[2]}`;
   setTheme(v[3]);
 
-  // Hourly chart + strip
+  // Hourly chart + strip + explicit initial selected-hour state
   renderChart();
+  const initialIndex = calculateInitialHourIndex(state.hours, c.time);
   ui.hourlyContainer.replaceChildren(...state.hours.map((item, i) =>
     el('button', 'snap-start shrink-0 w-[68px] rounded-2xl px-2 py-2.5 flex flex-col items-center gap-1.5 border border-transparent text-white/70', [
       el('span', 'text-[11px] font-medium whitespace-nowrap', item.label),
       wxIcon(item.iconId, 'w-5 h-5'),
       el('span', `text-[11px] font-semibold ${item.prob >= 30 ? 'text-sky-200' : 'text-white/50'}`, `${item.prob}%`),
       tempEl(item.tempC, 'text-xs font-semibold text-white')
-    ], { type: 'button', 'data-h': i, 'aria-pressed': i === 0, 'aria-label': `${item.fullLabel}: ${item.prob}% rain, ${fmtT(item.tempC)}, ${item.desc}` })
+    ], {
+      type: 'button',
+      'data-h': i,
+      'aria-pressed': i === initialIndex,
+      'aria-label': `${item.fullLabel}: ${item.prob}% rain, ${fmtRain(item.mm)}, ${fmtT(item.tempC, true)}, ${item.desc}`
+    })
   ));
-  selectHour(0, false);
+  selectHour(initialIndex, false);
 
-  // 7-day outlook with global week-relative temperature range track
+  // 7-day outlook with week-relative temperature range track
   const dayCount = Math.min(7, d.time.length);
   const mins = [], maxs = [];
   for (let i = 0; i < dayCount; i++) {
@@ -1334,7 +1777,7 @@ function setUnit(u, persist = true) {
   $$('[data-c]').forEach(s => { s.textContent = fmtT(s.dataset.c); });
   $$('[data-mm]').forEach(s => { s.textContent = (s.dataset.prefix || '') + fmtRain(s.dataset.mm); });
   $$('[data-kmh]').forEach(s => { s.textContent = fmtWind(s.dataset.kmh); });
-  if (state.hours.length) selectHour(state.activeHour, false);
+  if (state.hours.length) updateSelectedHourSummary(state.selectedHourIndex);
   if (persist) persistUnit(u);
 }
 
@@ -1406,7 +1849,7 @@ ui.searchWrap.addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => { if (!e.target.closest('#search-wrap')) closeDropdown(); });
 
-// Interactive chart scrubbing (pointer + click)
+// Interactive chart scrubbing (pointer drag, mouse hover, touch)
 let scrubbing = false;
 function scrubAt(clientX, scrollStrip = false) {
   if (!state.hours.length) return;
@@ -1415,16 +1858,16 @@ function scrubAt(clientX, scrollStrip = false) {
   const ratio = clamp((clientX - rect.left) / rect.width, 0, 1);
   selectHour(Math.round(ratio * (state.hours.length - 1)), scrollStrip);
 }
-ui.chartWrap.addEventListener('pointerdown', e => {
+ui.chartStage.addEventListener('pointerdown', e => {
   scrubbing = true;
-  ui.chartWrap.setPointerCapture?.(e.pointerId);
+  ui.chartStage.setPointerCapture?.(e.pointerId);
   scrubAt(e.clientX, true);
 });
-ui.chartWrap.addEventListener('pointermove', e => {
+ui.chartStage.addEventListener('pointermove', e => {
   if (scrubbing || e.pointerType === 'mouse') scrubAt(e.clientX, false);
 });
-ui.chartWrap.addEventListener('pointerup', () => { scrubbing = false; });
-ui.chartWrap.addEventListener('pointercancel', () => { scrubbing = false; });
+ui.chartStage.addEventListener('pointerup', () => { scrubbing = false; });
+ui.chartStage.addEventListener('pointercancel', () => { scrubbing = false; });
 
 ui.hourlyContainer.addEventListener('click', e => {
   const b = e.target.closest('button[data-h]');
@@ -1436,7 +1879,7 @@ ui.hourlyContainer.addEventListener('focusin', e => {
 });
 ui.hourlyContainer.addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const next = clamp(state.activeHour + (e.key === 'ArrowRight' ? 1 : -1), 0, state.hours.length - 1);
+  const next = clamp(state.selectedHourIndex + (e.key === 'ArrowRight' ? 1 : -1), 0, state.hours.length - 1);
   const btn = ui.hourlyContainer.querySelector(`button[data-h="${next}"]`);
   if (btn) { e.preventDefault(); btn.focus(); selectHour(next, true); }
 });
